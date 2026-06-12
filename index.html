@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A complete offline Indian Knowledge System practice quiz with 155 questions.">
+  <title>IKS Mastery Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to quiz</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-three" aria-hidden="true"></div>
+
+  <header class="app-header glass">
+    <a class="brand" href="#" aria-label="IKS Mastery home">
+      <span class="brand-mark" aria-hidden="true">ॐ</span>
+      <span><strong>IKS Mastery</strong><small>Indian Knowledge System</small></span>
+    </a>
+    <div class="header-actions">
+      <div class="score-pill" aria-live="polite">
+        <span>Score</span><strong id="header-score">0</strong><span id="header-score-total">/ 155</span>
+      </div>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+        <span class="theme-icon sun" aria-hidden="true">☀</span>
+        <span class="theme-icon moon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-shell">
+    <section id="quiz-screen" class="quiz-layout" aria-label="Quiz">
+      <div class="quiz-column">
+        <div class="progress-card glass">
+          <div class="progress-copy">
+            <span id="progress-label">Question 1 of 155</span>
+            <span id="attempted-label">0 attempted</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="155" aria-valuenow="0">
+            <span id="progress-fill"></span>
+          </div>
+          <div class="stats-row" aria-label="Live quiz statistics">
+            <div><span class="stat-dot correct-dot"></span><strong id="correct-count">0</strong> Correct</div>
+            <div><span class="stat-dot incorrect-dot"></span><strong id="incorrect-count">0</strong> Incorrect</div>
+            <div><span class="stat-dot pending-dot"></span><strong id="remaining-count">155</strong> Remaining</div>
+          </div>
+        </div>
+
+        <article id="question-card" class="question-card glass" aria-live="polite">
+          <div class="question-meta">
+            <span id="category-badge" class="category-badge"></span>
+            <span id="source-number" class="source-number"></span>
+          </div>
+          <h1 id="question-text" tabindex="-1"></h1>
+          <p class="answer-hint" id="answer-hint">Choose the best answer. Your selection locks immediately.</p>
+          <div id="options-list" class="options-list" role="group" aria-labelledby="question-text"></div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+        </article>
+
+        <nav class="question-actions" aria-label="Question navigation">
+          <button class="button secondary" id="previous-button" type="button">← Previous</button>
+          <button class="button danger-text" id="restart-button" type="button">Restart quiz</button>
+          <button class="button primary" id="next-button" type="button">Next →</button>
+        </nav>
+      </div>
+
+      <aside class="navigator-card glass" aria-label="Question navigator">
+        <div class="navigator-heading">
+          <div><span class="eyebrow">Navigate</span><h2>All questions</h2></div>
+          <button class="icon-button close-navigator" id="close-navigator" type="button" aria-label="Close question navigator">×</button>
+        </div>
+        <label class="search-field">
+          <span class="sr-only">Search questions</span>
+          <span aria-hidden="true">⌕</span>
+          <input id="question-search" type="search" placeholder="Search questions..." autocomplete="off">
+        </label>
+        <label class="select-field">
+          <span class="sr-only">Filter by category</span>
+          <select id="category-filter" aria-label="Filter navigator by category"></select>
+        </label>
+        <p class="filter-note" id="filter-note">Filters the navigator only; every attempt still includes all 155 questions.</p>
+        <div id="question-grid" class="question-grid"></div>
+        <div class="navigator-legend">
+          <span><i class="legend-current"></i> Current</span>
+          <span><i class="legend-correct"></i> Correct</span>
+          <span><i class="legend-wrong"></i> Incorrect</span>
+          <span><i class="legend-open"></i> Open</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="result-screen" class="result-screen" hidden aria-labelledby="result-title">
+      <div class="result-card glass">
+        <span class="result-kicker">Attempt complete</span>
+        <div class="score-ring" id="score-ring">
+          <div><strong id="result-percentage">0%</strong><span>Final score</span></div>
+        </div>
+        <h1 id="result-title">Excellent.</h1>
+        <p id="result-message"></p>
+        <div class="result-stats">
+          <div><span>Total score</span><strong id="result-score">0 / 155</strong></div>
+          <div><span>Correct</span><strong id="result-correct">0</strong></div>
+          <div><span>Incorrect</span><strong id="result-incorrect">0</strong></div>
+          <div><span>Attempted</span><strong id="result-attempted">155</strong></div>
+        </div>
+        <div class="result-actions">
+          <button class="button primary" id="review-button" type="button">Review answers</button>
+          <button class="button secondary" id="result-restart-button" type="button">Start a new attempt</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="navigator-fab button primary" id="open-navigator" type="button" aria-label="Open question navigator">Questions <span id="fab-count">0/155</span></button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="restart-dialog" class="confirm-dialog glass">
+    <form method="dialog">
+      <span class="dialog-icon" aria-hidden="true">↻</span>
+      <h2>Restart this quiz?</h2>
+      <p>Your answers and current progress will be cleared. All 155 questions will return in a newly shuffled order.</p>
+      <div class="dialog-actions">
+        <button class="button secondary" value="cancel">Keep progress</button>
+        <button class="button danger" value="confirm">Restart quiz</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
